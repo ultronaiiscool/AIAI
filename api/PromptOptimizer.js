@@ -1,3 +1,5 @@
+// api/promptOptimizer.js
+
 import fetch from "node-fetch";
 
 export default async function handler(req, res) {
@@ -14,7 +16,7 @@ export default async function handler(req, res) {
       body: JSON.stringify({
         model: "qwen/qwen3-235b-a22b:free",
         messages: [
-          { role: "system", content: "Improve this prompt, but don’t change its intent." },
+          { role: "system", content: "Improve the user's prompt while keeping intent unchanged." },
           { role: "user", content: prompt }
         ]
       })
@@ -22,9 +24,13 @@ export default async function handler(req, res) {
 
     const json = await response.json();
     const optimized = json.choices?.[0]?.message?.content ?? prompt;
+
     res.json({ optimized });
 
-  } catch {
-    res.json({ optimized: prompt });
+  } catch (err) {
+    res.status(500).json({
+      error: "Prompt optimization failed",
+      details: err.message
+    });
   }
 }
