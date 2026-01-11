@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Coding Chat 🚀</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="app">
+  <header>
+    <h1 id="title"></h1>
+
+    <select id="langSelect" onchange="changeLanguage(this.value)">
+      <option value="en">English</option>
+      <option value="es">Español</option>
+      <option value="fr">Français</option>
+    </select>
+
+    <select id="modelSelect">
+      <option value="qwen/qwen3-coder:free">Qwen3‑Coder (Coding)</option>
+      <option value="qwen/qwen3-235b-a22b:free">Qwen3‑235B (Reasoning)</option>
+      <option value="qwen/qwen3-8b:free">Qwen3‑8B (Fast)</option>
+    </select>
+
+  </header>
+
+  <main id="chatBox"></main>
+
+  <div id="inputArea">
+    <input id="userInput" placeholder="" />
+    <button onclick="sendChat()"></button>
+    <input type="file" id="fileUpload" />
+  </div>
+
+  <div id="loadingIndicator"></div>
+</div>
+
+<script src="locales.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
